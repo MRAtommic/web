@@ -1394,14 +1394,116 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   .btn-resume-nav { display: none; }
   .mobile-only { display: inline-flex; }
 
+  .header-inner {
+    height: 64px;
+    gap: 0.65rem;
+  }
+
+  .brand-monogram {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
+  }
+
+  .lang-switch {
+    height: 40px;
+  }
+
+  .lang-btn {
+    min-width: 36px;
+    height: 36px;
+    padding-inline: 0.5rem;
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Mobile Hero: compact full-width portrait card paired cleanly with text so CTA stays visible early */
+  .hero {
+    padding-block: 1.5rem 2.5rem;
+  }
+
   .hero-stage {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 1.35rem;
+    margin-bottom: 1.75rem;
   }
 
   .hero-portrait {
     order: -1;
-    max-width: 220px;
+    width: 100%;
+    max-width: none;
+  }
+
+  .portrait-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem;
+    border-radius: 14px;
+  }
+
+  .portrait-media {
+    width: 88px;
+    flex-shrink: 0;
+    border-radius: 10px;
+  }
+
+  .portrait-media img {
+    width: 88px;
+    height: 110px;
+    aspect-ratio: 4 / 5;
+    object-position: center 12%;
+  }
+
+  .portrait-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0 0.25rem 0 0;
+    font-size: 0.85rem;
+  }
+
+  .portrait-role {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  .portrait-loc {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .status-pill {
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+
+  .hero-name {
+    font-size: clamp(2rem, 8.5vw, 2.5rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .hero-headline {
+    font-size: 1.075rem;
+    line-height: 1.5;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-bio {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    margin-bottom: 1.35rem;
   }
 
   .hero-strip {
@@ -1409,11 +1511,34 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   }
 
   .hero-strip-item {
+    padding: 1rem 1.2rem;
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
 
   .hero-strip-item:last-child { border-bottom: none; }
+
+  /* Horizontal scrollable filter rail on mobile (app-native UX) */
+  .work-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 5px;
+    gap: 0.35rem;
+  }
+
+  .work-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0.4rem 0.95rem;
+    white-space: nowrap;
+  }
 
   .work-showcase,
   .edu-grid {
@@ -1422,19 +1547,89 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 @media (max-width: 640px) {
+  .studio-section {
+    padding-block: 3rem;
+  }
+
+  .section-heading {
+    font-size: 1.55rem;
+  }
+
   .ledger-item {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    padding: 1.25rem;
+  }
+
+  .work-body {
+    padding: 1.25rem;
   }
 
   .work-kpis {
     grid-template-columns: 1fr;
     gap: 0.65rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .work-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .work-actions .btn {
+    width: 100%;
+    min-height: 44px;
   }
 
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .contact-panel {
+    padding: 1.5rem 1.25rem;
+    border-radius: 14px;
+  }
+
+  .contact-cta-box {
+    padding: 1.15rem;
+  }
+
+  .contact-btn-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-btn-row .btn {
+    width: 100%;
+  }
+
+  .case-modal {
+    width: calc(100vw - 1rem);
+    max-height: 92vh;
+    border-radius: 14px;
+  }
+
+  .modal-header {
+    padding: 1.1rem 1.25rem;
+  }
+
+  .modal-body {
+    padding: 1.15rem 1.25rem 1.5rem;
+  }
+
+  .modal-docs {
+    flex-direction: column;
+  }
+
+  .modal-docs .btn {
+    width: 100%;
+    min-height: 44px;
   }
 }
 
