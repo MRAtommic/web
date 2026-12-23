@@ -26,30 +26,26 @@
     })();
   </script>
 
-  <!-- Studio Typography: Anuphan (Modern Thai) + Plus Jakarta Sans (Latin UI) + Instrument Serif (Editorial Accent) -->
+  <!-- Clean Editorial Typography: Anuphan (Thai) + Plus Jakarta Sans (Latin) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 <body id="top">
   <a href="#main-content" class="skip-link" data-i18n="a11y.skip">ข้ามไปยังเนื้อหาหลัก</a>
 
-  <!-- Studio Floating Header -->
+  <!-- Minimal Typographic Header (No fake logo badge, no floating pill dock) -->
   <header class="site-header" id="site-header">
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="container header-inner">
-      <a href="#top" class="brand" id="nav-brand">
-        <span class="brand-monogram" aria-hidden="true">KC</span>
-        <span class="brand-name" id="nav-brand-name">เกษวิไล ช.</span>
-      </a>
+      <a href="#top" class="brand" id="nav-brand-name">เกษวิไล ชุมคำไฮ</a>
 
       <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link is-active" data-section="about" data-i18n="nav.about">โปรไฟล์</a>
         <a href="#work" class="nav-link" data-section="work" data-i18n="nav.work">ผลงาน</a>
         <a href="#experience" class="nav-link" data-section="experience" data-i18n="nav.experience">ประสบการณ์</a>
         <a href="#education" class="nav-link" data-section="education" data-i18n="nav.education">การศึกษา</a>
@@ -60,6 +56,7 @@
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn" data-lang="th" aria-pressed="true">TH</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
 
@@ -69,10 +66,10 @@
           id="theme-toggle"
           aria-label="สลับธีมมืดและธีมสว่าง"
         >
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4.5"></circle>
             <line x1="12" y1="2.5" x2="12" y2="4.5"></line>
             <line x1="12" y1="19.5" x2="12" y2="21.5"></line>
@@ -87,15 +84,12 @@
 
         <a
           href="assets/Resume-Ketwilai-Chumcamhai.pdf"
-          class="btn-resume-nav"
+          class="nav-resume-link"
           target="_blank"
           rel="noopener"
         >
           <span data-i18n="nav.resume">Resume</span>
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17L17 7"></path>
-            <path d="M8 7h9v9"></path>
-          </svg>
+          <span aria-hidden="true">↗</span>
         </a>
 
         <button
@@ -106,12 +100,11 @@
           aria-controls="mobile-nav"
           aria-label="เปิดเมนู"
         >
-          <svg class="icon-menu" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
+          <svg class="icon-menu" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
           </svg>
-          <svg class="icon-close" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-close" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
             <line x1="6" y1="6" x2="18" y2="18"></line>
             <line x1="18" y1="6" x2="6" y2="18"></line>
           </svg>
@@ -119,10 +112,9 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- Mobile Drawer -->
     <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile Navigation">
       <div class="container mobile-nav-inner">
-        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">โปรไฟล์</a>
         <a href="#work" class="mobile-nav-link" data-i18n="nav.work">ผลงาน</a>
         <a href="#experience" class="mobile-nav-link" data-i18n="nav.experience">ประสบการณ์</a>
         <a href="#education" class="mobile-nav-link" data-i18n="nav.education">การศึกษา</a>
@@ -140,12 +132,12 @@
   </header>
 
   <main id="main-content">
-    <!-- Stage 1: Modern Studio Executive Hero -->
+    <!-- Hero: Pure Editorial Composition (Direct on canvas, zero nested boxes) -->
     <section id="about" class="hero">
       <div class="container">
-        <div class="hero-stage">
+        <div class="hero-grid">
           <div class="hero-copy">
-            <div class="status-pill" id="hero-eyebrow"></div>
+            <p class="hero-eyebrow" id="hero-eyebrow"></p>
             <h1 class="hero-name" id="hero-name"></h1>
             <p class="hero-headline" id="hero-headline"></p>
             <p class="hero-bio" id="hero-bio"></p>
@@ -154,140 +146,115 @@
               <a
                 href="assets/Resume-Ketwilai-Chumcamhai.pdf"
                 download="Resume-Ketwilai-Chumcamhai.pdf"
-                class="btn btn-primary btn-lg"
+                class="btn btn-primary"
                 id="hero-resume-btn"
               >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
                 <span data-i18n="hero.resumeCta">ดาวน์โหลด Resume (PDF)</span>
               </a>
-              <a href="#work" class="btn btn-secondary btn-lg">
-                <span data-i18n="hero.workCta">สำรวจผลงานคัดสรร</span>
-                <svg class="arrow-glide" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
+              <a href="#work" class="inline-link inline-link-lg">
+                <span data-i18n="hero.workCta">ดูผลงานและประสบการณ์เด่น</span>
+                <span class="link-arrow" aria-hidden="true">→</span>
               </a>
             </div>
           </div>
 
-          <div class="hero-portrait">
-            <div class="portrait-card">
-              <div class="portrait-media">
-                <img
-                  src="assets/profile.jpg"
-                  alt="เกษวิไล ชุมคำไฮ"
-                  id="hero-photo"
-                  width="480"
-                  height="600"
-                  fetchpriority="high"
-                />
-              </div>
-              <div class="portrait-footer">
-                <span class="portrait-role" id="hero-photo-role"></span>
-                <span class="portrait-loc" id="hero-photo-loc"></span>
-              </div>
+          <figure class="hero-portrait">
+            <img
+              src="assets/profile.jpg"
+              alt="เกษวิไล ชุมคำไฮ"
+              id="hero-photo"
+              width="480"
+              height="600"
+              fetchpriority="high"
+            />
+            <figcaption class="portrait-caption">
+              <span class="portrait-role" id="hero-photo-role"></span>
+              <span class="portrait-loc" id="hero-photo-loc"></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <dl class="hero-meta-row" id="hero-meta"></dl>
+      </div>
+    </section>
+
+    <!-- Selected Work: Direct-on-canvas Hairline Editorial Showcase -->
+    <section id="work" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <h2 class="section-title" data-i18n="sections.work.title">ผลงานและความรับผิดชอบเด่น</h2>
+            <p class="section-desc" data-i18n="sections.work.desc"></p>
+          </div>
+          <div class="work-tabs" id="work-filters" role="toolbar" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div class="work-list" id="work-list"></div>
+      </div>
+    </section>
+
+    <!-- Experience: Classic Editorial Ledger -->
+    <section id="experience" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <h2 class="section-title" data-i18n="sections.experience.title">ประสบการณ์การทำงาน</h2>
+            <p class="section-desc" data-i18n="sections.experience.desc"></p>
+          </div>
+        </div>
+
+        <div class="exp-list" id="experience-list"></div>
+      </div>
+    </section>
+
+    <!-- Education: Clean Two-Column Hairline Layout -->
+    <section id="education" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <h2 class="section-title" data-i18n="sections.education.title">ประวัติการศึกษา</h2>
+            <p class="section-desc" data-i18n="sections.education.desc"></p>
+          </div>
+        </div>
+
+        <div class="edu-columns" id="education-list"></div>
+      </div>
+    </section>
+
+    <!-- Skills: Flat Clean 3-Column Index (No boxed icons, no shadow cards) -->
+    <section id="skills" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <h2 class="section-title" data-i18n="sections.skills.title">ทักษะและเครื่องมือทำงาน</h2>
+            <p class="section-desc" data-i18n="sections.skills.desc"></p>
+          </div>
+        </div>
+
+        <div class="skills-columns" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact: Quiet, Confident Editorial Closing -->
+    <section id="contact" class="page-section contact-section">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-left">
+            <p class="contact-eyebrow" data-i18n="nav.contact">ติดต่อ</p>
+            <h2 class="contact-headline" id="contact-headline"></h2>
+            <p class="contact-note" id="contact-note"></p>
+          </div>
+
+          <div class="contact-right">
+            <a href="mailto:ketwilaichumcamhai@gmail.com" class="contact-email-big" id="contact-email-text">ketwilaichumcamhai@gmail.com</a>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-primary" id="copy-email-btn">
+                <span id="copy-email-label">คัดลอกอีเมล</span>
+              </button>
+              <a href="mailto:ketwilaichumcamhai@gmail.com" class="inline-link" id="mailto-btn" data-i18n="contact.sendEmail">เขียนอีเมล</a>
             </div>
+            <div class="contact-meta-links" id="contact-links"></div>
           </div>
-        </div>
-
-        <!-- Scannable Executive Summary Strip -->
-        <dl class="hero-strip" id="hero-meta"></dl>
-      </div>
-    </section>
-
-    <!-- Stage 2: Selected Work (Featured Full-Width Lead + 2-Column Companion Grid) -->
-    <section id="work" class="studio-section section-work">
-      <div class="container">
-        <div class="section-header-split reveal">
-          <div>
-            <p class="section-kicker" lang="en">01 / Selected Work</p>
-            <h2 class="section-heading" data-i18n="sections.work.title">ผลงานคัดสรรและผลลัพธ์จริง</h2>
-            <p class="section-lead" data-i18n="sections.work.desc"></p>
-          </div>
-          <div class="work-filters" id="work-filters" role="toolbar" aria-label="Filter projects by category"></div>
-        </div>
-
-        <div class="work-showcase" id="work-list"></div>
-      </div>
-    </section>
-
-    <!-- Stage 3: Experience (Clean Studio Ledger with Hover Illumination) -->
-    <section id="experience" class="studio-section section-experience">
-      <div class="container">
-        <div class="section-header-center reveal">
-          <p class="section-kicker" lang="en">02 / Experience</p>
-          <h2 class="section-heading" data-i18n="sections.experience.title">เส้นทางประสบการณ์การทำงาน</h2>
-          <p class="section-lead" data-i18n="sections.experience.desc"></p>
-        </div>
-
-        <div class="ledger-list" id="experience-list"></div>
-      </div>
-    </section>
-
-    <!-- Stage 4: Education (Architectural 2-Column Credential Cards) -->
-    <section id="education" class="studio-section section-education">
-      <div class="container">
-        <div class="section-header-split reveal">
-          <div>
-            <p class="section-kicker" lang="en">03 / Education &amp; Credentials</p>
-            <h2 class="section-heading" data-i18n="sections.education.title">ประวัติการศึกษาและวุฒิบัตร</h2>
-          </div>
-          <p class="section-lead section-lead-right" data-i18n="sections.education.desc"></p>
-        </div>
-
-        <div class="edu-grid" id="education-list"></div>
-      </div>
-    </section>
-
-    <!-- Stage 5: Capabilities (Full-Width 3-Panel Studio Matrix — Spacious, Zero Cramped Wrapping) -->
-    <section id="skills" class="studio-section section-skills">
-      <div class="container">
-        <div class="section-header-split reveal">
-          <div>
-            <p class="section-kicker" lang="en">04 / Capabilities &amp; Stack</p>
-            <h2 class="section-heading" data-i18n="sections.skills.title">ความเชี่ยวชาญและเครื่องมือทำงาน</h2>
-          </div>
-          <p class="section-lead section-lead-right" data-i18n="sections.skills.desc"></p>
-        </div>
-
-        <div class="matrix-grid" id="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- Stage 6: Signature Dark-Slate Executive Contact Panel -->
-    <section id="contact" class="studio-section section-contact">
-      <div class="container">
-        <div class="contact-panel reveal">
-          <div class="contact-panel-top">
-            <div>
-              <p class="contact-kicker" lang="en">05 / Let’s Connect</p>
-              <h2 class="contact-headline" id="contact-headline"></h2>
-              <p class="contact-note" id="contact-note"></p>
-            </div>
-            <div class="contact-cta-box">
-              <span class="contact-email-label" data-i18n="contact.emailLabel">อีเมลติดต่อโดยตรง</span>
-              <span class="contact-email-value" id="contact-email-text">ketwilaichumcamhai@gmail.com</span>
-              <div class="contact-btn-row">
-                <button type="button" class="btn btn-contrast" id="copy-email-btn">
-                  <svg class="icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <svg class="icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span id="copy-email-label">คัดลอกอีเมล</span>
-                </button>
-                <a href="mailto:ketwilaichumcamhai@gmail.com" class="btn btn-contrast-ghost" id="mailto-btn" data-i18n="contact.sendEmail">เขียนอีเมล</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-panel-bottom" id="contact-links"></div>
         </div>
       </div>
     </section>
@@ -309,7 +276,7 @@
           <h3 class="modal-title" id="modal-title"></h3>
         </div>
         <button type="button" class="icon-btn" id="modal-close" aria-label="ปิดหน้าต่าง">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
             <line x1="6" y1="6" x2="18" y2="18"></line>
             <line x1="18" y1="6" x2="6" y2="18"></line>
           </svg>
@@ -319,7 +286,7 @@
     </div>
   </dialog>
 
-  <script src="js/data.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

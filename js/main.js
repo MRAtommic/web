@@ -1,8 +1,6 @@
 /**
- * Modern Studio Executive Portfolio Controller (v3)
- * Handles: Bilingual TH/EN rendering, Featured + 2-Col Case Study showcase,
- * Category filtering, Scroll-Reveal choreography, Modern Dark/Light scheme,
- * One-click email copy, Clean Print view, Accessible Modal, and Scroll-Spy.
+ * Editorial Portfolio Controller (v5)
+ * Minimal, clean DOM rendering with zero unnecessary UI chrome.
  */
 
 (function () {
@@ -33,51 +31,6 @@
   function getNested(obj, path) {
     return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : ""), obj);
   }
-
-  const ICONS = {
-    external:
-      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>',
-    arrow:
-      '<svg class="arrow-glide" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>',
-    print:
-      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>',
-    strategy:
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>',
-    tools:
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>',
-    language:
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="3.6" y1="9" x2="20.4" y2="9"></line><line x1="3.6" y1="15" x2="20.4" y2="15"></line><path d="M12 3a14 14 0 0 0 0 18"></path><path d="M12 3a14 14 0 0 1 0 18"></path></svg>'
-  };
-
-  // =========================================================================
-  // Scroll-Reveal Observer
-  // =========================================================================
-
-  let revealObserver = null;
-  function observeReveals() {
-    const els = $$(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-    if (revealObserver) revealObserver.disconnect();
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
-    );
-    els.forEach((el) => revealObserver.observe(el));
-  }
-
-  // =========================================================================
-  // Work Filtering & Featured + 2-Column Showcase Renderer
-  // =========================================================================
 
   function renderWorks(content) {
     const labels = content.workLabels;
@@ -112,10 +65,9 @@
         : works.filter((w) => (w.categoryKey || w.category) === state.activeCategory);
 
     $("#work-list").innerHTML = filtered
-      .map((work, index) => {
-        const isFeatured = index === 0;
-        const visualHtml = work.cover
-          ? `<button type="button" class="work-visual-btn js-open-case" data-work-id="${escapeHtml(
+      .map((work) => {
+        const mediaHtml = work.cover
+          ? `<button type="button" class="work-media-btn js-open-case" data-work-id="${escapeHtml(
               work.id
             )}" aria-label="${escapeHtml(labels.previewAria)}: ${escapeHtml(work.title)}">
               <img src="${escapeHtml(work.cover)}" alt="${escapeHtml(
@@ -124,45 +76,46 @@
             </button>`
           : "";
 
-        const kpisHtml = work.outcomes
+        const metricsHtml = work.outcomes
           .map(
             (m) => `
-            <div class="kpi-item">
-              <span class="kpi-value">${escapeHtml(m.value)}</span>
-              <span class="kpi-label">${escapeHtml(m.label)}</span>
+            <div>
+              <span class="metric-val">${escapeHtml(m.value)}</span>
+              <span class="metric-lbl">${escapeHtml(m.label)}</span>
             </div>`
           )
           .join("");
 
-        const docLinksHtml = (work.links || [])
+        const linksHtml = (work.links || [])
           .map(
             (link) =>
-              `<a href="${escapeHtml(link.url)}" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
-                <span>${escapeHtml(link.label)}</span>${ICONS.external}
+              `<a href="${escapeHtml(link.url)}" class="inline-link" target="_blank" rel="noopener">
+                <span>${escapeHtml(link.label)}</span>
+                <span aria-hidden="true">↗</span>
               </a>`
           )
           .join("");
 
         return `
-        <article class="work-card${isFeatured ? " is-featured" : ""} reveal is-visible">
-          ${visualHtml}
-          <div class="work-body">
+        <article class="work-item">
+          ${mediaHtml}
+          <div class="work-info">
             <div class="work-meta">
-              <span class="work-tag" lang="en">${escapeHtml(work.category)}</span>
-              <span class="work-year">${escapeHtml(work.year)}</span>
+              <span class="work-cat" lang="en">${escapeHtml(work.category)}</span>
+              <span class="work-dot" aria-hidden="true">/</span>
+              <span>${escapeHtml(work.year)}</span>
             </div>
             <h3 class="work-title">${escapeHtml(work.title)}</h3>
             <p class="work-summary">${escapeHtml(work.approach)}</p>
-
-            <div class="work-kpis" aria-label="${escapeHtml(labels.keyOutcomes)}">
-              ${kpisHtml}
+            <div class="work-metrics" aria-label="${escapeHtml(labels.keyOutcomes)}">
+              ${metricsHtml}
             </div>
-
-            <div class="work-actions">
+            <div class="work-links">
               <button type="button" class="btn btn-primary btn-sm js-open-case" data-work-id="${escapeHtml(work.id)}">
-                <span>${escapeHtml(labels.readMore)}</span>${ICONS.arrow}
+                <span>${escapeHtml(labels.readMore)}</span>
+                <span aria-hidden="true">→</span>
               </button>
-              ${docLinksHtml}
+              ${linksHtml}
             </div>
           </div>
         </article>`;
@@ -188,8 +141,9 @@
       if (value) el.textContent = value;
     });
 
-    // Hero
-    $("#nav-brand-name").textContent = content.brand;
+    // Show full name in header instead of fake monogram box
+    $("#nav-brand-name").textContent = content.hero.name;
+
     $("#hero-eyebrow").textContent = content.hero.eyebrow;
     $("#hero-name").textContent = content.hero.name;
     $("#hero-headline").textContent = content.hero.headline;
@@ -202,30 +156,28 @@
     $("#hero-photo-loc").textContent = content.hero.photoLoc;
 
     $("#hero-resume-btn").href = DATA.meta.resumeUrl;
-    $$(".btn-resume-nav, .mobile-nav-resume").forEach((el) => {
+    $$(".nav-resume-link, .mobile-nav-resume").forEach((el) => {
       el.href = DATA.meta.resumeUrl;
     });
 
     $("#hero-meta").innerHTML = content.hero.meta
       .map(
         (item) =>
-          `<div class="hero-strip-item"><dt>${escapeHtml(item.label)}</dt><dd>${escapeHtml(item.value)}</dd></div>`
+          `<div class="hero-meta-item"><dt>${escapeHtml(item.label)}</dt><dd>${escapeHtml(item.value)}</dd></div>`
       )
       .join("");
 
-    // Stage 2: Selected Work
     renderWorks(content);
 
-    // Stage 3: Experience Ledger
     $("#experience-list").innerHTML = content.experience
       .map(
         (item) => `
-        <article class="ledger-item reveal">
-          <div class="ledger-period">${escapeHtml(item.period)}</div>
+        <article class="exp-row">
+          <div class="exp-period">${escapeHtml(item.period)}</div>
           <div>
-            <h3 class="ledger-role">${escapeHtml(item.role)}</h3>
-            <p class="ledger-org">${escapeHtml(item.org)}</p>
-            <ul class="ledger-bullets">
+            <h3 class="exp-role">${escapeHtml(item.role)}</h3>
+            <p class="exp-org">${escapeHtml(item.org)}</p>
+            <ul class="exp-bullets">
               ${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
             </ul>
           </div>
@@ -233,14 +185,13 @@
       )
       .join("");
 
-    // Stage 4: Education Cards
     $("#education-list").innerHTML = content.education
       .map(
         (item) => `
-        <article class="edu-card reveal">
-          <div class="edu-top">
+        <article class="edu-item">
+          <div class="edu-meta">
             <span class="edu-period">${escapeHtml(item.period)}</span>
-            ${item.badge ? `<span class="edu-badge">${escapeHtml(item.badge)}</span>` : ""}
+            ${item.badge ? `<span class="edu-honor">${escapeHtml(item.badge)}</span>` : ""}
           </div>
           <h3 class="edu-degree">${escapeHtml(item.degree)}</h3>
           <p class="edu-inst">${escapeHtml(item.institution)}</p>
@@ -249,21 +200,17 @@
       )
       .join("");
 
-    // Stage 5: Capabilities 3-Panel Studio Matrix
     $("#skills-grid").innerHTML = content.skills
       .map(
         (group) => `
-        <div class="matrix-card reveal">
-          <div class="matrix-head">
-            <span class="matrix-icon">${ICONS[group.icon] || ICONS.strategy}</span>
-            <h3 class="matrix-title">${escapeHtml(group.title)}</h3>
-          </div>
-          <ul class="matrix-list">
+        <div class="skill-col">
+          <h3 class="skill-col-title">${escapeHtml(group.title)}</h3>
+          <ul class="skill-col-list">
             ${group.items
               .map(
                 (skill) =>
-                  `<li><span class="matrix-item-name">${escapeHtml(skill.name)}</span>${
-                    skill.level ? `<span class="matrix-level">${escapeHtml(skill.level)}</span>` : ""
+                  `<li><span>${escapeHtml(skill.name)}</span>${
+                    skill.level ? `<span class="skill-lvl">${escapeHtml(skill.level)}</span>` : ""
                   }</li>`
               )
               .join("")}
@@ -272,14 +219,14 @@
       )
       .join("");
 
-    // Stage 6: Contact Panel
     $("#contact-headline").textContent = content.contact.headline;
     $("#contact-note").textContent = content.contact.note;
-    $("#contact-email-text").textContent = DATA.meta.email;
+    const emailEl = $("#contact-email-text");
+    emailEl.textContent = DATA.meta.email;
+    emailEl.href = "mailto:" + DATA.meta.email;
     $("#mailto-btn").href = "mailto:" + DATA.meta.email;
 
-    const copyBtn = $("#copy-email-btn");
-    if (!copyBtn.classList.contains("is-copied")) {
+    if (!state.copyTimer) {
       $("#copy-email-label").textContent = content.contact.copyBtn;
     }
 
@@ -287,13 +234,14 @@
       .map(
         (link) =>
           `<a href="${escapeHtml(link.url)}" class="contact-link" target="_blank" rel="noopener">
-            <span>${escapeHtml(link.label)}</span>${ICONS.external}
+            <span>${escapeHtml(link.label)}</span>
+            <span aria-hidden="true">↗</span>
           </a>`
       )
       .join("");
 
     const printBtnHtml = content.contact.printResume
-      ? `<button type="button" class="contact-link js-print-page">${ICONS.print}<span>${escapeHtml(
+      ? `<button type="button" class="contact-link js-print-page"><span>${escapeHtml(
           content.contact.printResume
         )}</span></button>`
       : "";
@@ -304,20 +252,15 @@
     if (state.openWorkId && $("#case-modal").open) {
       populateModal(state.openWorkId);
     }
-
-    observeReveals();
   }
 
-  // =========================================================================
-  // Modern Web Guidance Theme Controller
-  // =========================================================================
-
+  // Theme controller
   const mqlDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const metaColorScheme = $('meta[name="color-scheme"]');
 
-  function applyTheme(nextTheme, persistOverride) {
+  function applyTheme(nextTheme, persist) {
     document.documentElement.setAttribute("data-theme", nextTheme);
-    if (persistOverride) {
+    if (persist) {
       const systemTheme = mqlDark && mqlDark.matches ? "dark" : "light";
       try {
         if (nextTheme === systemTheme) {
@@ -346,10 +289,7 @@
     });
   }
 
-  // =========================================================================
-  // Language Switcher & Category Filter
-  // =========================================================================
-
+  // Language switcher
   $$(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", function () {
       const nextLang = btn.dataset.lang;
@@ -361,6 +301,7 @@
     });
   });
 
+  // Category filter
   $("#work-filters").addEventListener("click", function (e) {
     const btn = e.target.closest(".filter-btn");
     if (!btn) return;
@@ -371,21 +312,16 @@
     }
   });
 
-  // =========================================================================
-  // One-Click Copy Email & Print Trigger
-  // =========================================================================
-
+  // Copy email
   $("#copy-email-btn").addEventListener("click", function () {
     const email = DATA.meta.email;
-    const btn = this;
     const labelEl = $("#copy-email-label");
 
     function showCopied() {
-      btn.classList.add("is-copied");
       labelEl.textContent = DATA[state.lang].contact.copiedBtn;
       clearTimeout(state.copyTimer);
       state.copyTimer = setTimeout(() => {
-        btn.classList.remove("is-copied");
+        state.copyTimer = null;
         labelEl.textContent = DATA[state.lang].contact.copyBtn;
       }, 2200);
     }
@@ -413,10 +349,7 @@
     if (e.target.closest(".js-print-page")) window.print();
   });
 
-  // =========================================================================
-  // Case Study Modal (<dialog> with Light-Dismiss Fallback)
-  // =========================================================================
-
+  // Case Study Modal
   const modal = $("#case-modal");
 
   function populateModal(workId) {
@@ -425,7 +358,7 @@
     if (!work) return;
 
     const labels = content.workLabels;
-    $("#modal-eyebrow").textContent = `${work.category} · ${work.year}`;
+    $("#modal-eyebrow").textContent = `${work.category} / ${work.year}`;
     $("#modal-title").textContent = work.title;
 
     const coverHtml = work.cover
@@ -434,12 +367,12 @@
         )}" width="1200" height="800" /></div>`
       : "";
 
-    const kpisHtml = work.outcomes
+    const metricsHtml = work.outcomes
       .map(
         (m) => `
-        <div class="kpi-item">
-          <span class="kpi-value">${escapeHtml(m.value)}</span>
-          <span class="kpi-label">${escapeHtml(m.label)}</span>
+        <div>
+          <span class="metric-val">${escapeHtml(m.value)}</span>
+          <span class="metric-lbl">${escapeHtml(m.label)}</span>
         </div>`
       )
       .join("");
@@ -452,14 +385,15 @@
       .map(
         (link) =>
           `<a href="${escapeHtml(link.url)}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
-            <span>${escapeHtml(link.label)}</span>${ICONS.external}
+            <span>${escapeHtml(link.label)}</span>
+            <span aria-hidden="true">↗</span>
           </a>`
       )
       .join("");
 
     $("#modal-body").innerHTML = `
       ${coverHtml}
-      <div class="work-kpis">${kpisHtml}</div>
+      <div class="work-metrics">${metricsHtml}</div>
       <div class="modal-section">
         <h4>${escapeHtml(labels.challenge)}</h4>
         <p>${escapeHtml(work.challenge)}</p>
@@ -511,10 +445,7 @@
 
   modal.addEventListener("close", () => { state.openWorkId = null; });
 
-  // =========================================================================
-  // Mobile Navigation & Scroll-Spy + Progress Hairline
-  // =========================================================================
-
+  // Mobile menu
   const mobileToggle = $("#mobile-menu-toggle");
   const mobileNav = $("#mobile-nav");
 
@@ -531,6 +462,7 @@
     }
   });
 
+  // Scroll-spy & hairline reading progress
   const navLinks = $$(".site-nav .nav-link");
   const sections = navLinks.map((link) => document.getElementById(link.dataset.section)).filter(Boolean);
 
@@ -571,7 +503,5 @@
     );
   }
 
-  // Enable progressive reveal animations & initial render
-  document.documentElement.classList.add("js-animate");
   renderPage();
 })();
