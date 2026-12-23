@@ -1483,17 +1483,14 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     line-height: 1.4;
   }
 
+  /* Avoid duplicating role & honors right beneath the horizontal portrait card */
   .status-pill {
-    border-radius: 10px;
-    padding: 0.45rem 0.75rem;
-    font-size: 0.78rem;
-    line-height: 1.4;
-    margin-bottom: 1rem;
+    display: none;
   }
 
   .hero-name {
     font-size: clamp(2rem, 8.5vw, 2.5rem);
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.6rem;
   }
 
   .hero-headline {
@@ -1568,9 +1565,20 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   }
 
   .work-kpis {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-    padding: 0.9rem 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    padding: 0.8rem 0.65rem;
+    text-align: center;
+  }
+
+  .kpi-value {
+    font-size: 0.98rem;
+    line-height: 1.25;
+  }
+
+  .kpi-label {
+    font-size: 0.71rem;
+    line-height: 1.35;
   }
 
   .work-actions {
