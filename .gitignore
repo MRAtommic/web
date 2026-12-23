@@ -1,0 +1,14 @@
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Raw source folder (already organized into assets/)
+ภาพ และ ข้อมูล/
+
+# Unused draft placeholders
+assets/profile-placeholder.svg
+assets/resume-placeholder.pdf
+assets/work-research.svg
+assets/work-roadmap.svg
+assets/work-strategy.svg

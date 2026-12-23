@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-label="Sales and Monthly Credit Billing Reconciliation">
+  <defs>
+    <linearGradient id="bg-sales" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131E30"/>
+      <stop offset="100%" stop-color="#0D1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="440" fill="url(#bg-sales)"/>
+  <rect x="38" y="38" width="644" height="364" rx="12" fill="#182438" stroke="#2D3F59" stroke-width="1"/>
+  <text x="72" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#93BCE8">SALES &amp; BILLING COORDINATION</text>
+  <text x="648" y="82" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">THAI OIL SEAL · 2023–2026</text>
+  <line x1="72" y1="100" x2="648" y2="100" stroke="#2D3F59" stroke-width="1"/>
+
+  <!-- Left KPI -->
+  <text x="72" y="152" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#94A3B8">MONTHLY CREDIT RECONCILIATION</text>
+  <text x="72" y="218" font-family="Georgia, serif" font-style="italic" font-size="64" fill="#F8FAFC">25+</text>
+  <text x="72" y="246" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#93BCE8">Credit Accounts Verified Monthly</text>
+
+  <!-- Right Channel Ledger -->
+  <rect x="366" y="130" width="282" height="190" rx="8" fill="#121B29" stroke="#2D3F59" stroke-width="1"/>
+  <text x="390" y="162" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#94A3B8">CHANNELS &amp; SYSTEMS</text>
+  <rect x="390" y="182" width="234" height="30" rx="6" fill="#1D2C42"/>
+  <text x="406" y="201" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#F1F5F9">Online · Phone · Storefront Sales</text>
+  <rect x="390" y="224" width="234" height="30" rx="6" fill="#1D2C42"/>
+  <text x="406" y="243" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#F1F5F9">SSB STOCK &amp; Invoice Verification</text>
+  <rect x="390" y="266" width="234" height="30" rx="6" fill="#1D2C42"/>
+  <text x="406" y="285" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#93BCE8">Shopee Center · Repeat Accounts</text>
+
+  <line x1="72" y1="348" x2="648" y2="348" stroke="#2D3F59" stroke-width="1"/>
+  <text x="72" y="378" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#CBD5E1">Cash &amp; Credit Clients · Product Advisory · Accurate Billing</text>
+</svg>
