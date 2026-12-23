@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="light" />
   <meta name="description" content="Portfolio — เกษวิไล ชุมคำไฮ (Ketwilai Chumcamhai) | CS Import & Logistics Supply Chain Management" />
   <title>เกษวิไล ชุมคำไฮ — Portfolio</title>
 
-  <!-- Flash-free Theme & Language Initialization -->
+  <!-- Flash-free Theme & Language Initialization (Default: Light) -->
   <script>
     (function () {
       try {
         var savedTheme = localStorage.getItem('portfolio-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (prefersDark ? 'dark' : 'light');
+        var theme = savedTheme === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
         var metaScheme = document.querySelector('meta[name="color-scheme"]');
-        if (metaScheme) metaScheme.content = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light dark';
+        if (metaScheme) metaScheme.content = theme;
 
         var savedLang = localStorage.getItem('portfolio-lang');
         if (savedLang === 'en' || savedLang === 'th') {
@@ -34,7 +33,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body id="top">
   <a href="#main-content" class="skip-link" data-i18n="a11y.skip">ข้ามไปยังเนื้อหาหลัก</a>
@@ -286,7 +285,7 @@
     </div>
   </dialog>
 
-  <script src="js/data.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

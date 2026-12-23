@@ -254,40 +254,25 @@
     }
   }
 
-  // Theme controller
-  const mqlDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  // Theme controller (Defaults to Light; persists manual user toggle)
   const metaColorScheme = $('meta[name="color-scheme"]');
 
-  function applyTheme(nextTheme, persist) {
+  function applyTheme(nextTheme) {
     document.documentElement.setAttribute("data-theme", nextTheme);
-    if (persist) {
-      const systemTheme = mqlDark && mqlDark.matches ? "dark" : "light";
-      try {
-        if (nextTheme === systemTheme) {
-          localStorage.removeItem("portfolio-theme");
-          if (metaColorScheme) metaColorScheme.content = "light dark";
-        } else {
-          localStorage.setItem("portfolio-theme", nextTheme);
-          if (metaColorScheme) metaColorScheme.content = nextTheme;
-        }
-      } catch (e) {}
-    }
+    if (metaColorScheme) metaColorScheme.content = nextTheme;
+    try {
+      if (nextTheme === "light") {
+        localStorage.removeItem("portfolio-theme");
+      } else {
+        localStorage.setItem("portfolio-theme", "dark");
+      }
+    } catch (e) {}
   }
 
   $("#theme-toggle").addEventListener("click", function () {
     const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    applyTheme(current === "dark" ? "light" : "dark", true);
+    applyTheme(current === "dark" ? "light" : "dark");
   });
-
-  if (mqlDark && typeof mqlDark.addEventListener === "function") {
-    mqlDark.addEventListener("change", (e) => {
-      try {
-        if (!localStorage.getItem("portfolio-theme")) {
-          applyTheme(e.matches ? "dark" : "light", false);
-        }
-      } catch (err) {}
-    });
-  }
 
   // Language switcher
   $$(".lang-btn").forEach((btn) => {
