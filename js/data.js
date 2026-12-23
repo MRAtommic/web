@@ -9,7 +9,7 @@ window.PORTFOLIO_DATA = {
     email: "ketwilaichumcamhai@gmail.com",
     phone: "093-530-7578",
     resumeUrl: "assets/Resume-Ketwilai-Chumcamhai.pdf",
-    profileImage: "assets/profile.jpg"
+    profileImage: "cebc90d7-e9ec-42f7-9a72-684ef2a96d86.jpeg"
   },
 
   th: {
