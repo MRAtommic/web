@@ -120,7 +120,7 @@
             )}" aria-label="${escapeHtml(labels.previewAria)}: ${escapeHtml(work.title)}">
               <img src="${escapeHtml(work.cover)}" alt="${escapeHtml(
               work.coverAlt || work.title
-            )}" width="720" height="440" decoding="async" />
+            )}" width="1200" height="800" decoding="async" />
             </button>`
           : "";
 
@@ -431,7 +431,7 @@
     const coverHtml = work.cover
       ? `<div class="modal-cover"><img src="${escapeHtml(work.cover)}" alt="${escapeHtml(
           work.coverAlt || work.title
-        )}" width="720" height="440" /></div>`
+        )}" width="1200" height="800" /></div>`
       : "";
 
     const kpisHtml = work.outcomes
