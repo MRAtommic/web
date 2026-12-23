@@ -8,40 +8,48 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #FAFAF8;
-  --bg-elevated: #F2F1EC;
-  --bg-header: rgba(250, 250, 248, 0.92);
-  --ink: #111315;
-  --ink-secondary: #4A4F55;
-  --ink-muted: #5C626A;
-  --accent: #183459;
-  --accent-hover: #0F233D;
+  --bg: #F6F6F3;
+  --bg-elevated: #EFECE6;
+  --bg-surface: #FFFFFF;
+  --bg-header: rgba(246, 246, 243, 0.9);
+  --ink: #111827;
+  --ink-secondary: #475569;
+  --ink-muted: #526071;
+  --accent: #1B3B6F;
+  --accent-hover: #132B52;
+  --accent-soft: #E6EDF6;
   --accent-ink: #FFFFFF;
-  --rule: #E4E3DD;
-  --rule-strong: #C9C7BE;
-  --backdrop: rgba(17, 19, 21, 0.48);
-  --selection-bg: rgba(24, 52, 89, 0.14);
-  --scrollbar-thumb: #B4B3AB;
-  --scrollbar-track: #F2F1EC;
+  --rule: rgba(17, 24, 39, 0.09);
+  --rule-strong: rgba(17, 24, 39, 0.18);
+  --shadow-btn: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(15, 23, 42, 0.12);
+  --shadow-btn-hover: 0 2px 6px rgba(15, 23, 42, 0.08), 0 10px 22px -8px rgba(15, 23, 42, 0.18);
+  --backdrop: rgba(15, 23, 42, 0.48);
+  --selection-bg: rgba(27, 59, 111, 0.16);
+  --scrollbar-thumb: #9CA3AF;
+  --scrollbar-track: #EFECE6;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0D1014;
-  --bg-elevated: #141920;
-  --bg-header: rgba(13, 16, 20, 0.92);
-  --ink: #F1F2F4;
-  --ink-secondary: #B2B8C2;
-  --ink-muted: #8E97A4;
-  --accent: #9BB8DC;
-  --accent-hover: #BED4EE;
-  --accent-ink: #0D1014;
-  --rule: #222933;
-  --rule-strong: #36404F;
-  --backdrop: rgba(0, 0, 0, 0.72);
-  --selection-bg: rgba(155, 184, 220, 0.24);
-  --scrollbar-thumb: #3D4858;
-  --scrollbar-track: #141920;
+  --bg: #0B111B;
+  --bg-elevated: #121B29;
+  --bg-surface: #151F2E;
+  --bg-header: rgba(11, 17, 27, 0.9);
+  --ink: #F1F5F9;
+  --ink-secondary: #A9B8CA;
+  --ink-muted: #8FA1B8;
+  --accent: #93BCE8;
+  --accent-hover: #B4D2F2;
+  --accent-soft: rgba(147, 188, 232, 0.14);
+  --accent-ink: #0B111B;
+  --rule: rgba(241, 245, 249, 0.09);
+  --rule-strong: rgba(241, 245, 249, 0.18);
+  --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-btn-hover: 0 8px 20px -6px rgba(0, 0, 0, 0.48);
+  --backdrop: rgba(4, 8, 15, 0.76);
+  --selection-bg: rgba(147, 188, 232, 0.26);
+  --scrollbar-thumb: #475A75;
+  --scrollbar-track: #121B29;
 }
 
 /* Base */
@@ -125,9 +133,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   position: absolute;
   left: 0;
   bottom: -1px;
-  height: 1.5px;
+  height: 2px;
   width: 100%;
-  background-color: var(--ink);
+  background-color: var(--accent);
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
@@ -174,6 +182,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   color: var(--ink);
 }
 
+.nav-link.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .nav-link.is-active::after {
   content: "";
   position: absolute;
@@ -181,7 +194,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   right: 0;
   bottom: 7px;
   height: 1.5px;
-  background-color: var(--ink);
+  background-color: var(--accent);
 }
 
 .header-actions {
@@ -210,10 +223,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .lang-btn:hover { color: var(--ink); }
 
 .lang-btn[aria-pressed="true"] {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border-radius: 999px;
+  padding-inline: 0.45rem;
+  text-decoration: none;
 }
 
 .lang-sep {
@@ -239,17 +253,21 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .nav-resume-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  min-height: 36px;
-  padding-left: 0.9rem;
-  border-left: 1px solid var(--rule);
-  font-size: 0.85rem;
+  gap: 0.3rem;
+  height: 36px;
+  padding-inline: 0.95rem;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.825rem;
   font-weight: 600;
-  color: var(--ink);
-  transition: color 0.15s ease;
+  transition: background-color 0.16s ease, transform 0.14s ease;
 }
 
-.nav-resume-link:hover { color: var(--accent); }
+.nav-resume-link:hover {
+  background-color: var(--accent-hover);
+  color: var(--accent-ink);
+}
 
 .mobile-only { display: none; }
 #mobile-menu-toggle[aria-expanded="false"] .icon-close { display: none; }
@@ -280,7 +298,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .mobile-nav-resume { color: var(--ink); font-weight: 600; }
 
 /* ==========================================================================
-   Controls: Sharp Confident Buttons & Underlined Editorial Links
+   Controls: Previous Classic Navy / Steel Blue Tactile Buttons
    ========================================================================== */
 
 .btn {
@@ -288,53 +306,67 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.65rem 1.35rem;
-  font-size: 0.875rem;
+  min-height: 46px;
+  padding: 0.7rem 1.45rem;
+  font-size: 0.8875rem;
   font-weight: 600;
-  border-radius: 3px;
+  border-radius: 9px;
   border: 1px solid transparent;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+}
+
+.btn:active {
+  transform: scale(0.985);
 }
 
 .btn-sm {
   min-height: 40px;
-  padding: 0.45rem 1.1rem;
-  font-size: 0.84rem;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.835rem;
 }
 
 .btn-primary {
-  background-color: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-btn);
 }
 
 .btn-primary:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
   color: var(--accent-ink);
+  box-shadow: var(--shadow-btn-hover);
 }
 
 .inline-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   min-height: 40px;
-  font-size: 0.875rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 9px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--rule-strong);
+  font-size: 0.835rem;
   font-weight: 600;
   color: var(--ink);
-  border-bottom: 1px solid var(--rule-strong);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  box-shadow: var(--shadow-btn);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
 }
 
 .inline-link:hover {
   color: var(--accent);
-  border-bottom-color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--bg-surface);
 }
 
 .inline-link-lg {
-  font-size: 0.9rem;
+  min-height: 46px;
+  padding: 0.7rem 1.45rem;
+  font-size: 0.8875rem;
 }
 
 .link-arrow {
@@ -525,7 +557,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .filter-btn:hover { color: var(--ink); }
 
 .filter-btn[aria-pressed="true"] {
-  color: var(--ink);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -536,7 +568,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   right: 0;
   bottom: -1px;
   height: 2px;
-  background-color: var(--ink);
+  background-color: var(--accent);
 }
 
 .work-list {
@@ -640,10 +672,10 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 .metric-val {
   display: block;
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
   margin-bottom: 0.15rem;
 }
@@ -1168,7 +1200,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   }
 
   .hero-actions .inline-link {
-    align-self: center;
+    width: 100%;
+    justify-content: center;
   }
 
   .hero-meta-row {
@@ -1221,7 +1254,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   }
 
   .contact-actions .inline-link {
-    align-self: center;
+    width: 100%;
+    justify-content: center;
   }
 }
 
